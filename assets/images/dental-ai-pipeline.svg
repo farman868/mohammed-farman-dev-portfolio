@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 248" role="img" aria-labelledby="ai-title ai-desc">
+  <title id="ai-title">DentalAI Tooth Decay Detection System Pipeline</title>
+  <desc id="ai-desc">Diagram showing dental radiograph upload (JPG, PNG, or NRRD) entering a Flask and Waitress backend, processed by PyTorch Faster R-CNN and U-Net pipelines with COCO/mask datasets, returning annotated visualization overlays and downloadable PDF reports.</desc>
+  <defs>
+    <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .lane { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+      .box { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1; }
+      .box-accent { fill: #eff6ff; stroke: #0f4c81; stroke-width: 1.25; }
+      .heading { font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0f4c81; letter-spacing: 0.06em; text-transform: uppercase; }
+      .title { font: 600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #0f172a; }
+      .sub { font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .conn { stroke: #64748b; stroke-width: 1.4; fill: none; marker-end: url(#arrow2); }
+      .note { font: 400 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="880" height="248" rx="10" class="bg"/>
+  <rect x="20" y="20" width="840" height="200" rx="8" class="lane"/>
+  <text x="36" y="42" class="heading">Web Inference &amp; Model Pipeline — Built for FUEL Internship</text>
+
+  <!-- Main horizontal flow -->
+  <rect x="36" y="64" width="144" height="66" rx="6" class="box"/>
+  <text x="108" y="90" text-anchor="middle" class="title">Upload X-Ray</text>
+  <text x="108" y="108" text-anchor="middle" class="sub">JPG · PNG · NRRD</text>
+
+  <line x1="180" y1="97" x2="212" y2="97" class="conn"/>
+
+  <rect x="214" y="64" width="166" height="66" rx="6" class="box-accent"/>
+  <text x="297" y="90" text-anchor="middle" class="title">Flask + Waitress</text>
+  <text x="297" y="108" text-anchor="middle" class="sub">pynrrd · PIL · Validation</text>
+
+  <line x1="380" y1="97" x2="412" y2="97" class="conn"/>
+
+  <rect x="414" y="64" width="218" height="66" rx="6" class="box-accent"/>
+  <text x="523" y="90" text-anchor="middle" class="title">PyTorch Inference</text>
+  <text x="523" y="108" text-anchor="middle" class="sub">Faster R-CNN (smart_infer.py)</text>
+
+  <line x1="632" y1="97" x2="664" y2="97" class="conn"/>
+
+  <rect x="666" y="64" width="178" height="66" rx="6" class="box"/>
+  <text x="755" y="90" text-anchor="middle" class="title">Output &amp; Report</text>
+  <text x="755" y="108" text-anchor="middle" class="sub">Overlay · Decay % · PDF</text>
+
+  <!-- Secondary track: U-Net & Edge Export -->
+  <rect x="36" y="150" width="256" height="52" rx="6" class="box"/>
+  <text x="164" y="172" text-anchor="middle" class="title">Dataset Preprocessing</text>
+  <text x="164" y="189" text-anchor="middle" class="sub">COCO JSON · 1,649 Image/Mask Pairs</text>
+
+  <line x1="292" y1="176" x2="324" y2="176" class="conn"/>
+
+  <rect x="326" y="150" width="240" height="52" rx="6" class="box"/>
+  <text x="446" y="172" text-anchor="middle" class="title">U-Net 2D Segmentation</text>
+  <text x="446" y="189" text-anchor="middle" class="sub">PyTorch (unet_model.py · train.py)</text>
+
+  <line x1="566" y1="176" x2="598" y2="176" class="conn"/>
+
+  <rect x="600" y="150" width="244" height="52" rx="6" class="box"/>
+  <text x="722" y="172" text-anchor="middle" class="title">Mobile Export Script</text>
+  <text x="722" y="189" text-anchor="middle" class="sub">ONNX → TF → Float16 TFLite</text>
+
+  <text x="860" y="238" text-anchor="end" class="note">Architecture derived directly from verified project source files (web.py, smart_infer.py, main.py, unet_model.py, convert_to_tflite.py).</text>
+</svg>
