@@ -1448,6 +1448,19 @@ code {
   gap: 1.15rem;
 }
 
+.skill-card-featured {
+  grid-column: 1 / -1;
+  border-left: 3px solid var(--accent);
+  background: linear-gradient(135deg, var(--accent-soft) 0%, var(--surface) 45%);
+}
+
+.skill-note {
+  margin: -0.25rem 0 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
 .skill-card {
   background: var(--bg);
   border: 1px solid var(--border);
